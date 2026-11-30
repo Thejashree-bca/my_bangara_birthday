@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Bangara, with love — Theju ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--wine:#321827;--rose:#d96b88;--blush:#f4c6cf;--gold:#e8c78c;--paper:#fff8ef;--ink:#543d42}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#160f18;color:#fff;font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 15%,#593044 0,#2a1a2a 45%,#130e17 100%)}
+#dust{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.dust{position:absolute;width:3px;height:3px;border-radius:50%;background:#f8d8bd;opacity:.0;animation:glow 5s infinite}
+@keyframes glow{0%,100%{opacity:0;transform:translateY(0)}50%{opacity:.65;transform:translateY(-22px)}}
+.screen{display:none;min-height:100svh;padding:56px 20px 38px;align-items:center;justify-content:center;flex-direction:column;text-align:center;position:relative}
+.screen.active{display:flex;animation:arrive .8s ease both}
+@keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.kicker{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:500}
+h1{font-size:clamp(2.5rem,9vw,5rem);line-height:1.06;margin:17px 0;color:#fff3e9}
+h2{font-size:clamp(1.7rem,6vw,2.8rem);color:var(--blush);margin:7px 0 15px}
+p{max-width:610px;color:#f0e1e3;font-size:clamp(1rem,3.7vw,1.1rem);line-height:1.85;margin:10px auto}
+.muted{font-size:.82rem;color:#c9b4bf;line-height:1.7}
+button{border:1px solid #f6d5d855;border-radius:40px;padding:14px 25px;margin:9px;background:var(--rose);color:#fff;font-size:.95rem;font-weight:600;cursor:pointer;transition:.25s}
+button:hover{transform:translateY(-2px);background:#e27d98}
+button.ghost{background:transparent;border-color:#f3d7d777;color:#f9e7e5}
+.heart{font-size:115px;cursor:pointer;filter:drop-shadow(0 0 18px #e8789c88);animation:softbeat 2s ease-in-out infinite;margin:22px}
+@keyframes softbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.rule{width:54px;height:1px;background:var(--gold);margin:12px auto 18px}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:10;transition:width .5s}
+.cake{font-size:112px;margin:12px;animation:cakeSway 3s ease-in-out infinite}
+@keyframes cakeSway{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-7px)}}
+.balloons{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:25px auto;max-width:500px}
+.balloon{font-size:54px;cursor:pointer;animation:drift 3s ease-in-out infinite;transition:.3s}
+.balloon:nth-child(2n){animation-delay:.8s}.balloon:nth-child(3n){animation-delay:1.3s}
+@keyframes drift{50%{transform:translateY(-11px)}}
+.balloon.gone{transform:scale(1.5);opacity:0;pointer-events:none}
+.reasons{width:min(92vw,530px);display:grid;gap:8px}
+.reason{max-height:0;opacity:0;overflow:hidden;text-align:left;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0b;padding:0 15px;transition:.5s;font-size:.94rem;line-height:1.55}
+.reason.show{max-height:90px;opacity:1;padding:12px 15px}
+.gallery{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:20px 0}
+.photo{width:min(28vw,150px);background:var(--paper);padding:7px 7px 11px;color:var(--ink);box-shadow:0 9px 25px #0006;transform:rotate(-3deg)}
+.photo:nth-child(2){transform:rotate(3deg)}.photo:nth-child(3){transform:rotate(-1deg)}
+.photo img{width:100%;height:132px;object-fit:cover;display:block;background:linear-gradient(135deg,#e9cbd2,#f7e6dc)}
+.photo span{display:block;font:italic .78rem 'Playfair Display',serif;padding-top:9px}
+.upload{font-size:.82rem;color:#e8d5dd}.upload input{max-width:220px}
+.envelope{width:min(78vw,300px);height:190px;background:linear-gradient(145deg,#f6d98f,#d7a94e);border-radius:12px;margin:20px auto;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px #0005;position:relative;transition:.3s}
+.envelope:before{content:"";position:absolute;inset:0;border-radius:12px;background:linear-gradient(145deg,transparent 49%,#c99b48 50%,transparent 51%),linear-gradient(215deg,transparent 49%,#e8c16f 50%,transparent 51%)}
+.envelope:hover{transform:translateY(-5px) rotate(-1deg)}
+.seal{z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#a94d65;color:white;font-family:Georgia;font-size:19px}
+.letter{display:none;width:min(92vw,620px);background:var(--paper);color:var(--ink);padding:25px 24px;border-radius:9px;text-align:left;line-height:1.9;box-shadow:0 12px 30px #0006;animation:arrive .7s}
+.letter.show{display:block}.letter p{color:var(--ink);font:1rem/1.9 'Playfair Display',Georgia,serif}
+.sign{text-align:right;font-style:italic}
+.final{font-size:clamp(2.8rem,10vw,5.4rem);color:#f4d6b0;letter-spacing:2px}
+.teddy{font-size:95px;margin:14px;animation:gentle 2.8s ease-in-out infinite}
+@keyframes gentle{50%{transform:translateY(-8px) rotate(3deg)}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
+@media(max-width:420px){.photo img{height:105px}.photo{width:28vw;min-height:145px;padding:5px 5px 8px}.photo span{font-size:.68rem}}
+</style>
+</head>
+<body>
+<div id="dust"></div><div class="progress" id="progress"></div><canvas id="confetti"></canvas>
+
+<section class="screen active" id="s1">
+ <div class="kicker">A little something, just for you</div>
+ <h1>Hey, Bangara…</h1><div class="rule"></div>
+ <p>I made this little corner of the world just for your special day.</p>
+ <div class="heart" onclick="go(2)">♡</div>
+ <p class="muted">Tap the heart when you're ready.</p>
+ <div class="muted">With love, Theju</div>
+</section>
+
+<section class="screen" id="s2">
+ <div class="kicker">Today is all about you</div>
+ <h1>Happy Birthday,<br>Bangara.</h1><h2>♡</h2>
+ <div class="rule"></div>
+ <p>If I could wrap up a little happiness and give it to you, I would. Until then, here's a small surprise made with all my heart.</p>
+ <button onclick="go(3)">Come, make a wish →</button>
+</section>
+
+<section class="screen" id="s3">
+ <div class="kicker">Your wish deserves a little magic</div>
+ <h1>One wish.<br>Just for you.</h1>
+ <div class="cake">🎂</div>
+ <p>Take a breath, close your eyes and make a wish, Bangara. I hope this year brings you closer to everything your heart wants.</p>
+ <button onclick="makeWish()">Wish made ✨</button>
+ <div class="muted" id="wishNote"></div>
+</section>
+
+<section class="screen" id="s4">
+ <div class="kicker">Five little things I adore</div>
+ <h1>Pop a little happiness</h1>
+ <p>Tap the balloons, one by one. Each one is hiding a small reminder.</p>
+ <div class="balloons">
+  <span class="balloon" onclick="pop(0,this)">🎈</span><span class="balloon" onclick="pop(1,this)">🎈</span><span class="balloon" onclick="pop(2,this)">🎈</span><span class="balloon" onclick="pop(3,this)">🎈</span><span class="balloon" onclick="pop(4,this)">🎈</span>
+ </div>
+ <div class="reasons">
+  <div class="reason">♡ Your smile makes even an ordinary day feel brighter.</div>
+  <div class="reason">♡ I love the little moments that turn into our memories.</div>
+  <div class="reason">♡ I admire the person you are and the way you keep trying.</div>
+  <div class="reason">♡ Your presence can make a moment feel a little more special.</div>
+  <div class="reason">♡ You deserve to feel appreciated, today and every day.</div>
+ </div>
+ <div class="muted" id="counter">0 of 5 little reminders found</div>
+ <button onclick="go(5)">A few memories next →</button>
+</section>
+
+<section class="screen" id="s5">
+ <div class="kicker">Little moments worth keeping</div>
+ <h1>Our memory corner</h1>
+ <p>Every photo holds a little story. Add your favourite pictures here.</p>
+ <div class="gallery">
+  <div class="photo"><img id="p1" src="photos/photo1.jpg" alt="Memory one" onerror="this.parentElement.style.display='none'"><span>One of my favourite moments</span></div>
+  <div class="photo"><img id="p2" src="photos/photo2.jpg" alt="Memory two" onerror="this.parentElement.style.display='none'"><span>A moment I keep close</span></div>
+  <div class="photo"><img id="p3" src="photos/photo3.jpg" alt="Memory three" onerror="this.parentElement.style.display='none'"><span>A memory to smile about</span></div>
+  <div class="photo"><img id="p4" src="photos/photo4.jpg" alt="Memory four" onerror="this.parentElement.style.display='none'"><span>Little things, big memories</span></div>
+  <div class="photo"><img id="p5" src="photos/photo5.jpg" alt="Memory five" onerror="this.parentElement.style.display='none'"><span>One for the keepsake box</span></div>
+  <div class="photo"><img id="p6" src="photos/photo6.jpg" alt="Memory six" onerror="this.parentElement.style.display='none'"><span>More beautiful moments ahead</span></div>
+ </div>
+ <label class="upload">Preview your 5–6 photos on this screen: <input type="file" accept="image/*" multiple onchange="loadPhotos(event)"></label>
+ <p class="muted">For the final shareable website, place your chosen pictures in the photos folder and name them photo1.jpg through photo6.jpg. The guide explains how.</p>
+ <button onclick="go(6)">I wrote you a little letter →</button>
+</section>
+
+<section class="screen" id="s6">
+ <div class="kicker">Something I wanted you to know</div>
+ <h1>For you, Bangara.</h1>
+ <p>Not a long speech. Just a few words from me to you.</p>
+ <div class="envelope" onclick="openLetter()"><div class="seal">T ♡</div></div>
+ <div class="muted" id="hint">Tap the envelope to open your letter</div>
+ <div class="letter" id="letter">
+  <p>Dear Bangara,</p>
+  <p>Happy Birthday! I wanted to give you something a little different this time — something made by me, with little details and a lot of affection.</p>
+  <p>I hope you always find reasons to smile, strength when days feel difficult, and courage to chase the things you dream about. Never forget how much potential you carry.</p>
+  <p>Thank you for the moments, the conversations and the memories. I hope the year ahead is gentle with you and gives you many beautiful reasons to be happy.</p>
+  <p>Keep smiling, keep growing, and keep being you.</p>
+  <p><strong>Happy Birthday, Bangara. ❤️</strong></p>
+  <p class="sign">With love,<br><strong>Your Theju ♡</strong></p>
+ </div>
+ <button onclick="go(7)">One last thing… →</button>
+</section>
+
+<section class="screen" id="s7">
+ <div class="kicker">A birthday wish from my heart</div>
+ <div class="final">HAPPY<br>BIRTHDAY</div>
+ <h2>My Bangara ♡</h2>
+ <div class="teddy">🧸🎁</div>
+ <p>May this year bring you peaceful days, exciting beginnings, success in your efforts and a thousand reasons to smile.</p>
+ <h2>Always cheering for you.</h2>
+ <div class="muted">Love, Theju ♡</div>
+ <button onclick="go(1)">Read it again ↻</button>
+</section>
+
+<script>
+for(let i=0;i<45;i++){let d=document.createElement('i');d.className='dust';d.style.left=Math.random()*100+'%';d.style.top=Math.random()*100+'%';d.style.animationDelay=Math.random()*5+'s';document.getElementById('dust').appendChild(d)}
+function go(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s'+n).classList.add('active');document.getElementById('progress').style.width=((n-1)/6*100)+'%';window.scrollTo({top:0,behavior:'smooth'});if(n===2||n===7)celebrate()}
+function celebrate(){let c=document.getElementById('confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;let bits=[];for(let i=0;i<85;i++)bits.push({x:Math.random()*c.width,y:-Math.random()*c.height*.4,v:1+Math.random()*2.5,w:2+Math.random()*3,a:Math.random()*6,col:['#e8c78c','#e98ba4','#fff0df'][i%3]});let frames=0;function draw(){x.clearRect(0,0,c.width,c.height);bits.forEach(b=>{b.y+=b.v;b.x+=Math.sin(b.y/30)*.7;x.fillStyle=b.col;x.fillRect(b.x,b.y,b.w,b.w)});if(++frames<180)requestAnimationFrame(draw);else x.clearRect(0,0,c.width,c.height)}draw()}
+function makeWish(){document.getElementById('wishNote').textContent='A little wish has been sent into the universe. ♡';celebrate();setTimeout(()=>go(4),1300)}
+let popped=[];function pop(i,e){if(popped.includes(i))return;popped.push(i);e.classList.add('gone');document.querySelectorAll('.reason')[i].classList.add('show');document.getElementById('counter').textContent=popped.length+' of 5 little reminders found';}
+function loadPhotos(e){Array.from(e.target.files).slice(0,6).forEach((f,i)=>{let img=document.getElementById('p'+(i+1));img.parentElement.style.display='block';img.src=URL.createObjectURL(f)})}
+function openLetter(){document.getElementById('letter').classList.add('show');document.getElementById('hint').textContent='A little note, from my heart to yours ♡'}
+</script>
+</body></html>
